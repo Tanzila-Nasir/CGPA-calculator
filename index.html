@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPA Calculator</title>
+
+  <style>
+    body 
+    {
+      font-family: Arial, sans-serif;
+      background-color: #eef3f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container 
+    {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 90%;
+      max-width: 350px;
+    }
+
+    input, button 
+    {
+      width: 90%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button 
+    {
+      background-color: #4a90e2;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover 
+    {
+      background-color: #357ac9;
+    }
+
+    #output 
+    {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) 
+    {
+      .container 
+      {
+        width: 95%;
+      }
+    }
+  </style>
+
+</head>
+<body>
+  <div class="container">
+    <h2>GPA Calculator</h2>
+    
+    <label>Enter your marks:</label>
+    <input type="number" id="marks" placeholder="Out of 100">
+    <button id="calcBtn">Calculate GPA</button>
+    
+    <p id="output"></p>
+  </div>
+
+  <script>
+    document.getElementById("calcBtn").addEventListener("click", function() 
+    {
+      let marks = document.getElementById("marks").value;
+      let output = document.getElementById("output");
+
+      if (marks === "" || isNaN(marks) || marks < 0 || marks > 100) 
+      {
+        output.innerHTML = "Invalid input. Please enter marks between 0 and 100.";
+      } 
+      else 
+      {
+        let gpa = (marks / 20).toFixed(2);
+        output.innerHTML = "Your GPA is: " + gpa;
+      }
+    });
+  </script>
+  
+</body>
+</html>
